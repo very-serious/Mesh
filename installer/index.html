@@ -78,9 +78,15 @@ button.go:focus-visible{outline:3px solid #e9b949;outline-offset:2px}
 .nosup{display:block;color:var(--warn);font-size:15px}
 #browserWarn{margin-top:22px}
 kbd{font:inherit;font-weight:700;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:0 6px;background:var(--card)}
+section.alt{margin-top:30px;padding:24px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+section.alt h2{font-size:24px}
+section.alt .choice{background:var(--bg)}
+section.alt ol{padding-left:22px}
+section.alt li{margin:6px 0}
+code{font-size:.9em;overflow-wrap:anywhere}
 </style>
 <main class="wrap">
-  <div id="browserWarn" class="warn" hidden><b>Please open this page in Google Chrome or Microsoft Edge on a computer.</b> The installer talks to the tracker over USB, and only those browsers can do that. It won't work on a phone or tablet, or in Safari or Firefox.</div>
+  <div id="browserWarn" class="warn" hidden><b>This browser can't install on the tracker.</b> Please use Google Chrome or Microsoft Edge on a computer, or Chrome on an Android phone. Safari and iPhones/iPads can't do it.</div>
 
   <section class="step">
     <div class="num">1</div>
@@ -89,7 +95,7 @@ kbd{font:inherit;font-weight:700;border:1px solid var(--line);border-bottom-widt
       <ul>
         <li>Your trackers (this works on the <b>Heltec Wireless Tracker</b>).</li>
         <li>A <b>USB-C cable</b>. It must be one that can carry data. Some cheap cables only charge, so if the tracker isn't found later, try a different cable first.</li>
-        <li>A computer with Chrome or Edge.</li>
+        <li>A computer with Chrome or Edge. An Android phone with Chrome should also work, using a USB-C to USB-C cable (or an OTG adapter).</li>
       </ul>
       <div class="warn"><b>Screw the aerials on before you plug a tracker in.</b> Using the radio without its aerial can damage it.</div>
     </div>
@@ -107,7 +113,7 @@ kbd{font:inherit;font-weight:700;border:1px solid var(--line);border-bottom-widt
           <p>Says "V1.1" on the board.</p>
           <esp-web-install-button manifest="manifest-v11.json">
             <button class="go" slot="activate">Install on a V1.1 tracker</button>
-            <span class="nosup" slot="unsupported">This browser can't install. Use Chrome or Edge on a computer.</span>
+            <span class="nosup" slot="unsupported">This browser can't install. Use Chrome or Edge on a computer, or Chrome on Android.</span>
             <span class="nosup" slot="not-allowed">This page has to be opened from an https:// address to install.</span>
           </esp-web-install-button>
         </div>
@@ -116,7 +122,7 @@ kbd{font:inherit;font-weight:700;border:1px solid var(--line);border-bottom-widt
           <p>Says "V1.0" on the board (older).</p>
           <esp-web-install-button manifest="manifest-v10.json">
             <button class="go" slot="activate">Install on a V1.0 tracker</button>
-            <span class="nosup" slot="unsupported">This browser can't install. Use Chrome or Edge on a computer.</span>
+            <span class="nosup" slot="unsupported">This browser can't install. Use Chrome or Edge on a computer, or Chrome on Android.</span>
             <span class="nosup" slot="not-allowed">This page has to be opened from an https:// address to install.</span>
           </esp-web-install-button>
         </div>
@@ -169,6 +175,28 @@ kbd{font:inherit;font-weight:700;border:1px solid var(--line);border-bottom-widt
       <p class="dim">Good to know: phones need to be within normal WiFi range of a tracker (about 30 metres). The trackers reach each other much further, furthest when they're up high and outdoors. Press the tracker's <kbd>USER</kbd> button to wake the screen and share its location straight away.</p>
     </div>
   </section>
+
+  <section class="alt" id="meshtastic">
+    <h2>Or: use Meshtastic instead <span class="tag">V1.0 boards</span></h2>
+    <p><a href="https://meshtastic.org/">Meshtastic</a> is a popular alternative. Your trackers join the wider public Meshtastic network, so messages can travel much further through other people's devices. Everyone uses the <b>Meshtastic app</b> on their phone, connected to a tracker over Bluetooth, instead of joining the tracker's WiFi.</p>
+    <p>Meshtastic's own installer doesn't offer V1.0 boards any more. This button installs Meshtastic 2.8.3, built from Meshtastic's own code and its V1.0 settings. The Meshtastic team no longer tests V1.0 boards, so treat it as a try-out.</p>
+    <div class="choices"><div class="choice">
+      <h3>Meshtastic for Version 1.0</h3>
+      <p>Only for boards that say "V1.0".</p>
+      <esp-web-install-button manifest="manifest-meshtastic-v10.json">
+        <button class="go" slot="activate">Install Meshtastic on a V1.0 tracker</button>
+        <span class="nosup" slot="unsupported">This browser can't install. Use Chrome or Edge on a computer, or Chrome on Android.</span>
+        <span class="nosup" slot="not-allowed">This page has to be opened from an https:// address to install.</span>
+      </esp-web-install-button>
+    </div></div>
+    <ol>
+      <li>Install it the same way as above, and tick <b>Erase device</b>. If the tracker isn't found, hold the <kbd>USER</kbd> button while plugging it in.</li>
+      <li>Install the Meshtastic app on your phone, then connect to the tracker over Bluetooth. Type in the PIN shown on the tracker's screen.</li>
+      <li>In the app, set the <b>Region</b> to <b>EU_868</b> for the UK. It won't send anything until you do.</li>
+      <li>For privacy, make a private channel in the app and share it with the family by QR code. Otherwise anyone on the public network can read your messages.</li>
+    </ol>
+    <p class="dim">To go back to MeshChat at any time, use the V1.0 button in step 2 and tick Erase device. Meshtastic is free software under the <a href="firmware/meshtastic/LICENSE.txt">GPL-3.0 licence</a>. The exact source code for this build is <a href="https://github.com/meshtastic/firmware/tree/v2.8.3.65961e2">Meshtastic 2.8.3.65961e2</a>, built unchanged with its <code>heltec-wireless-tracker-V1-0</code> target (firmware and file system). The update helper is Meshtastic's official 2.8.3 file.</p>
+  </section>
 </main>
 
 <style>
@@ -181,7 +209,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--dim);fon
 <script type="module" src="lib/esp-web-tools/install-button.js"></script>
 <script>
 {
-  if (!("serial" in navigator)) document.getElementById("browserWarn").hidden = false;
+  if (!("serial" in navigator) && !("usb" in navigator)) document.getElementById("browserWarn").hidden = false;
 }
 </script>
 </body>

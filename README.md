@@ -30,6 +30,10 @@ static:
   the root `index.html` forwards to `installer/`. Any push to `main` updates the site.
 - **Netlify Drop / Cloudflare Pages:** drag the `installer/` folder in.
 
+The page also has a **Meshtastic for V1.0** button (Meshtastic's own flasher doesn't offer V1.0 boards).
+That image is Meshtastic 2.8.3.65961e2 built unchanged with its `heltec-wireless-tracker-V1-0` target,
+plus Meshtastic's official `mt-esp32s3-ota.bin`. It is GPL-3.0 (`installer/firmware/meshtastic/LICENSE.txt`).
+
 The page explains everything in plain English: cable, aerials, board version, installing, joining the
 WiFi, and the Settings tab.
 

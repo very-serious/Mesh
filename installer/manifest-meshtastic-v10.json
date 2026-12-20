@@ -1,0 +1,15 @@
+{
+  "name": "Meshtastic 2.8.3 for Heltec Wireless Tracker V1.0",
+  "version": "2.8.3.65961e2",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32-S3",
+      "parts": [
+        { "path": "firmware/meshtastic/firmware-heltec-wireless-tracker-V1-0-2.8.3.65961e2.factory.bin", "offset": 0 },
+        { "path": "firmware/meshtastic/mt-esp32s3-ota.bin", "offset": 3407872 },
+        { "path": "firmware/meshtastic/littlefs-heltec-wireless-tracker-V1-0-2.8.3.65961e2.bin", "offset": 6750208 }
+      ]
+    }
+  ]
+}
