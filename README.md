@@ -26,9 +26,8 @@ for your board version (V1.1 or V1.0, printed on the PCB), and repeat for each t
 Web Serial only works on an `https://` page (or localhost), so host the `installer/` folder somewhere
 static:
 
-- **GitHub Pages:** `.github/workflows/pages.yml` publishes `installer/` automatically on every push to
-  `main`. One-time setup: repo Settings → Pages → Source: **GitHub Actions**. The site appears at
-  `https://<user>.github.io/<repo>/`.
+- **GitHub Pages (live):** <https://very-serious.github.io/Mesh/>. Pages publishes this branch as-is, and
+  the root `index.html` forwards to `installer/`. Any push to `main` updates the site.
 - **Netlify Drop / Cloudflare Pages:** drag the `installer/` folder in.
 
 The page explains everything in plain English: cable, aerials, board version, installing, joining the
