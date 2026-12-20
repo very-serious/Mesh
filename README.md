@@ -1,4 +1,4 @@
-# MeshChat Hotspot
+# MeshChat Hotspot2
 
 Firmware for the **Heltec Wireless Tracker** (ESP32-S3 + SX1262 LoRa + UC6580 GNSS + 0.96" TFT).
 Each tracker becomes a WiFi hotspot with a captive-portal chat page. Chat messages and live GPS
