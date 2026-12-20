@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Set up your MeshChat trackers</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%231d8a7d%22/%3E%3Cpath d=%22M9 22a10 10 0 0 1 14 0M12 18a6 6 0 0 1 8 0%22 stroke=%22white%22 stroke-width=%222.5%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3Ccircle cx=%2216%22 cy=%2224%22 r=%222%22 fill=%22white%22/%3E%3C/svg%3E">
+<meta name="description" content="One-click installer for MeshChat Hotspot: turns Heltec Wireless Trackers into WiFi hotspots with off-grid chat and live locations over LoRa.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a19);--band:light-dark(#0f4c45,#0b3732);--ink:light-dark(#14211f,#e6efed);--dim:light-dark(#4d5f5c,#9fb3af);--line:light-dark(#d9e3e1,#24403c);--card:light-dark(#f3f7f6,#152523);--acc:#1d8a7d;--acc-ink:#ffffff;--warn:light-dark(#8a5a00,#f0c463);--warn-bg:light-dark(#fff4da,#33290f)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;margin:0}
+a{color:var(--acc)}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--band);color:#eaf6f3;padding:36px 0 30px}
+.hero h1{font-size:clamp(30px,5vw,46px);font-weight:800;letter-spacing:-.01em}
+.hero p{max-width:620px;font-size:18px;color:#c4e3dd;margin:12px 0 0}
+.hero svg{display:block;width:100%;height:auto;margin-top:22px}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <h1>Set up your MeshChat trackers</h1>
+    <p>Each tracker becomes its own little WiFi hotspot. Phones that join it can chat with everyone else and see where each tracker is on a map, with no phone signal needed. The trackers pass messages to each other by radio, over a kilometre or more.</p>
+    <svg viewBox="0 0 860 190" role="img" aria-label="Phones connect to a tracker by WiFi; trackers talk to each other by long-range radio">
+      <g fill="none" stroke="#7fd1c4" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round">
+        <path d="M250 95 Q340 40 430 95"/><path d="M430 95 Q520 40 610 95"/>
+      </g>
+      <g font-family="system-ui,sans-serif" font-size="14" fill="#c4e3dd" text-anchor="middle">
+        <text x="340" y="40">radio (LoRa), up to a few km</text>
+        <text x="520" y="40">relays if out of range</text>
+      </g>
+      <defs>
+        <g id="trk">
+          <rect x="-26" y="-34" width="52" height="68" rx="9" fill="#e9f5f2"/>
+          <rect x="-18" y="-24" width="36" height="22" rx="3" fill="#0b3732"/>
+          <line x1="14" y1="-34" x2="14" y2="-58" stroke="#e9f5f2" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="0" cy="18" r="5" fill="#1d8a7d"/>
+        </g>
+        <g id="ph"><rect x="-13" y="-22" width="26" height="44" rx="5" fill="none" stroke="#e9f5f2" stroke-width="3"/><line x1="-5" y1="15" x2="5" y2="15" stroke="#e9f5f2" stroke-width="3" stroke-linecap="round"/></g>
+      </defs>
+      <use href="#trk" x="250" y="110"/><use href="#trk" x="430" y="110"/><use href="#trk" x="610" y="110"/>
+      <use href="#ph" x="120" y="80"/><use href="#ph" x="140" y="150"/><use href="#ph" x="740" y="85"/><use href="#ph" x="720" y="155"/>
+      <g fill="none" stroke="#e9b949" stroke-width="2" stroke-linecap="round">
+        <path d="M145 86 L210 104"/><path d="M162 146 L214 124"/><path d="M714 92 L648 106"/><path d="M696 150 L648 124"/>
+      </g>
+      <g font-family="system-ui,sans-serif" font-size="14" fill="#e9b949" text-anchor="middle"><text x="130" y="188">phones on WiFi</text><text x="730" y="188">phones on WiFi</text></g>
+    </svg>
+  </div>
+</header>
+
+<style>
+main{padding:10px 0 40px}
+section.step{display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;padding:28px 0;border-bottom:1px solid var(--line)}
+.num{width:44px;height:44px;border-radius:50%;background:var(--acc);color:var(--acc-ink);display:grid;place-items:center;font-weight:800;font-size:20px}
+.step h2{font-size:24px;margin-top:8px}
+.step p,.step li{color:var(--ink)}
+.step ul,.step ol{padding-left:22px;margin:10px 0 0}
+.step li{margin:6px 0}
+.dim{color:var(--dim);font-size:15px}
+.warn{background:var(--warn-bg);color:var(--warn);border-radius:12px;padding:12px 14px;margin-top:14px;font-size:16px}
+.warn b{color:inherit}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:16px}
+.choice{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.choice h3{font-size:19px}
+.choice p{margin:6px 0 14px;font-size:15px;color:var(--dim)}
+.choice.best{border-color:var(--acc);border-width:2px}
+.tag{display:inline-block;background:var(--acc);color:var(--acc-ink);font-size:12px;font-weight:700;border-radius:99px;padding:2px 9px;margin-left:6px;vertical-align:3px}
+button.go{appearance:none;border:0;border-radius:12px;background:var(--acc);color:var(--acc-ink);font:inherit;font-weight:700;padding:13px 18px;min-height:48px;width:100%;cursor:pointer}
+button.go:hover{filter:brightness(1.08)}
+button.go:focus-visible{outline:3px solid #e9b949;outline-offset:2px}
+.nosup{display:block;color:var(--warn);font-size:15px}
+#browserWarn{margin-top:22px}
+kbd{font:inherit;font-weight:700;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:0 6px;background:var(--card)}
+</style>
+<main class="wrap">
+  <div id="browserWarn" class="warn" hidden><b>Please open this page in Google Chrome or Microsoft Edge on a computer.</b> The installer talks to the tracker over USB, and only those browsers can do that. It won't work on a phone or tablet, or in Safari or Firefox.</div>
+
+  <section class="step">
+    <div class="num">1</div>
+    <div>
+      <h2>Get ready</h2>
+      <ul>
+        <li>Your trackers (this works on the <b>Heltec Wireless Tracker</b>).</li>
+        <li>A <b>USB-C cable</b>. It must be one that can carry data. Some cheap cables only charge, so if the tracker isn't found later, try a different cable first.</li>
+        <li>A computer with Chrome or Edge.</li>
+      </ul>
+      <div class="warn"><b>Screw the aerials on before you plug a tracker in.</b> Using the radio without its aerial can damage it.</div>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="num">2</div>
+    <div>
+      <h2>Find your board version</h2>
+      <p>Look closely at the tracker's circuit board for a small printed label saying <b>V1.1</b> or <b>V1.0</b>. Most trackers are V1.1. If you can't find it, choose V1.1.</p>
+      <p>Plug the tracker into the computer, then press the matching button below.</p>
+      <div class="choices">
+        <div class="choice best">
+          <h3>Version 1.1 <span class="tag">most common</span></h3>
+          <p>Says "V1.1" on the board.</p>
+          <esp-web-install-button manifest="manifest-v11.json">
+            <button class="go" slot="activate">Install on a V1.1 tracker</button>
+            <span class="nosup" slot="unsupported">This browser can't install. Use Chrome or Edge on a computer.</span>
+            <span class="nosup" slot="not-allowed">This page has to be opened from an https:// address to install.</span>
+          </esp-web-install-button>
+        </div>
+        <div class="choice">
+          <h3>Version 1.0</h3>
+          <p>Says "V1.0" on the board (older).</p>
+          <esp-web-install-button manifest="manifest-v10.json">
+            <button class="go" slot="activate">Install on a V1.0 tracker</button>
+            <span class="nosup" slot="unsupported">This browser can't install. Use Chrome or Edge on a computer.</span>
+            <span class="nosup" slot="not-allowed">This page has to be opened from an https:// address to install.</span>
+          </esp-web-install-button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="num">3</div>
+    <div>
+      <h2>Install it</h2>
+      <ol>
+        <li>A small box pops up listing devices. Pick the one that appeared when you plugged in. It's usually called <b>USB JTAG/serial debug unit</b> or something with <b>ESP32</b> in it. Then press <b>Connect</b>.</li>
+        <li>Press <b>Install MeshChat…</b>. The first time, tick <b>Erase device</b> so nothing old is left behind, then confirm.</li>
+        <li>Wait about a minute until it says it's done. Don't unplug it while it's working.</li>
+        <li>Unplug it, plug in the next tracker, and do the same again.</li>
+      </ol>
+      <p class="dim"><b>No device in the list?</b> Try another USB cable. If that doesn't help, unplug the tracker, hold down its small <kbd>USER</kbd> button, plug it back in while still holding the button, let go, and try again. On Windows, give it a few seconds after plugging in.</p>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="num">4</div>
+    <div>
+      <h2>Start chatting</h2>
+      <ol>
+        <li>Switch the tracker on. Its screen shows a WiFi name like <b>MeshChat-Node-1A2B</b>.</li>
+        <li>On your phone, open WiFi settings and join that network. The chat page should open by itself.
+          <ul>
+            <li><b>iPhone:</b> if the page closes or keeps popping up, tap <b>Cancel</b>, choose to use the network <b>without internet</b>, then open Safari and type <b>192.168.4.1</b>.</li>
+            <li><b>Android:</b> tap the <b>Sign in to network</b> message. If your phone asks whether to stay connected without internet, say yes.</li>
+          </ul>
+        </li>
+        <li>Type your name, then say hello. Everyone connected to any of the trackers sees it.</li>
+        <li>The <b>Map</b> tab shows where every tracker is and how far away. GPS needs to be outdoors the first time and can take a few minutes to find its position.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="num">5</div>
+    <div>
+      <h2>Make it yours (optional)</h2>
+      <p>On each tracker, open the <b>Settings</b> tab on the chat page:</p>
+      <ul>
+        <li><b>Tracker name:</b> for example "Gran" or "Car". It shows on the map, and becomes the WiFi name after a restart.</li>
+        <li><b>Group password:</b> set the <b>same</b> one on every tracker. It keeps strangers' radios from reading your messages. If one tracker has a different password, it can't hear the others.</li>
+        <li><b>Hotspot WiFi password:</b> if you'd rather people nearby couldn't join.</li>
+      </ul>
+      <p class="dim">Good to know: phones need to be within normal WiFi range of a tracker (about 30 metres). The trackers reach each other much further, furthest when they're up high and outdoors. Press the tracker's <kbd>USER</kbd> button to wake the screen and share its location straight away.</p>
+    </div>
+  </section>
+</main>
+
+<style>
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--dim);font-size:14px}
+</style>
+<footer>
+  <div class="wrap">MeshChat Hotspot. Installer powered by <a href="https://esphome.github.io/esp-web-tools/">ESP Web Tools</a> (Apache-2.0). Messages are not sent over the internet. They only travel between your trackers by radio.</div>
+</footer>
+
+<script type="module" src="lib/esp-web-tools/install-button.js"></script>
+<script>
+{
+  if (!("serial" in navigator)) document.getElementById("browserWarn").hidden = false;
+}
+</script>
+</body>
+</html>
